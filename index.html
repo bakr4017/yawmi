@@ -546,7 +546,7 @@ function renderFood(){
   if(!chips.dataset.built){
     chips.dataset.built="1";
     QUICK.forEach(function(q){
-      var b=el("button","chip",q.n+" · "+q.k);
+      var b=el("button","chip",q.n+" • "+q.k);
       b.setAttribute("data-quick",q.n+"|"+q.k);
       chips.appendChild(b);
     });
@@ -623,20 +623,23 @@ function toggleWo(key){
 
 /* ============ routine ============ */
 var DEFAULT_ROUTINE=[
- {id:"r1",time:"07:30",title:"أصحى + أذكار الصباح"},
- {id:"r2",time:"08:00",title:"فطار"},
- {id:"r3",time:"09:00",title:"بلوك شغل/مذاكرة ١ (٥٠ دقيقة)"},
- {id:"r4",time:"10:00",title:"راحة ١٠ دقايق"},
- {id:"r5",time:"10:15",title:"بلوك شغل/مذاكرة ٢"},
- {id:"r6",time:"13:00",title:"غدا + راحة"},
- {id:"r7",time:"15:00",title:"بلوك شغل/مذاكرة ٣"},
- {id:"r8",time:"18:00",title:"تمرين ٢٠ دقيقة"},
- {id:"r9",time:"19:30",title:"عشا"},
- {id:"r10",time:"21:00",title:"أذكار المساء + مراجعة اليوم"},
- {id:"r11",time:"23:30",title:"نوم"}
+ {id:"r1",time:"05:20",title:"صلاة الفجر"},
+ {id:"r2",time:"09:00",title:"أصحى + أذكار الصباح"},
+ {id:"r3",time:"09:30",title:"فطار"},
+ {id:"r4",time:"10:00",title:"بلوك مذاكرة ١ • ٥٠ دقيقة"},
+ {id:"r5",time:"11:00",title:"راحة ١٠ دقايق"},
+ {id:"r6",time:"11:15",title:"بلوك مذاكرة ٢ • ٥٠ دقيقة"},
+ {id:"r7",time:"13:00",title:"غدا + راحة"},
+ {id:"r8",time:"15:00",title:"بلوك مذاكرة ٣ • ٥٠ دقيقة"},
+ {id:"r9",time:"16:30",title:"شغل القناة • ٢٠ دقيقة"},
+ {id:"r10",time:"17:30",title:"مشي أو قيلولة • ٣٠ دقيقة"},
+ {id:"r11",time:"18:30",title:"شغل الفلوس • ٣٠ دقيقة"},
+ {id:"r12",time:"19:30",title:"عشا"},
+ {id:"r13",time:"22:30",title:"مراجعة اليوم • ١٥ دقيقة"},
+ {id:"r14",time:"23:30",title:"نوم"}
 ];
-function routine(){return store.get("routine",DEFAULT_ROUTINE);}
-function routineSave(a){store.set("routine",a);}
+function routine(){return store.get("routine2",DEFAULT_ROUTINE);}
+function routineSave(a){store.set("routine2",a);}
 function routineDoneKey(){return "routineDone."+dateKey();}
 function routineDone(){return store.get(routineDoneKey(),[]);}
 function renderRoutine(){
@@ -701,7 +704,7 @@ function renderTemp(){
     var lb=tempLabel(Number(last.v));
     badge.textContent=lb.txt;badge.style.color=lb.color;
     lastEl.textContent=Number(last.v).toFixed(1)+"°";lastEl.style.color=lb.color;
-    timeEl.textContent=(last.date===dateKey()?"النهارده":last.date)+" · "+last.time;
+    timeEl.textContent=(last.date===dateKey()?"النهارده":last.date)+" • "+last.time;
   }
   hist.innerHTML="";
   if(!list.length){hist.appendChild(el("div","muted","مفيش قياسات لسه."));return;}
@@ -709,7 +712,7 @@ function renderTemp(){
     var lb=tempLabel(Number(t.v));
     var row=el("div","pt");
     row.appendChild(el("span",null,(t.date===dateKey()?t.time:t.date+" "+t.time)));
-    var v=el("span","v",Number(t.v).toFixed(1)+"° · "+lb.txt);v.style.direction="ltr";
+    var v=el("span","v",Number(t.v).toFixed(1)+"° • "+lb.txt);v.style.direction="ltr";
     v.style.color=lb.color;
     row.appendChild(v);
     hist.appendChild(row);
