@@ -1,0 +1,16 @@
+{
+  "name": "يومي",
+  "short_name": "يومي",
+  "description": "مواقيت الصلاة، أذكار، سعرات، تمارين وروتين يومي",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
